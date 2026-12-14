@@ -2,43 +2,43 @@
 
 Autonomous cone layout rover system for Formula Student Korea dynamic event courses.
 
+![](.github/assets/rover.jpg)
+
 ## Features
 
-* RTK GPS autonomous rover that drives to each cone position and marks it
-* Handheld RTK GPS unit that captures cone positions
-* [Web console](https://luftaquila.github.io/fsk-coursekeeper/) that designs courses on satellite imagery
+* RTK GPS autonomous rover that drives to each cone position and marks it with diluted poster paint from a peristaltic pump
+* Handheld RTK GPS unit for capturing cone positions
+* [Web console](https://luftaquila.github.io/fsk-coursekeeper/) to design and manage courses on satellite imagery
 
 ## Usage
 
-### 1. Prepare
+### Course design
 
-1. Log in to your [tailnet](https://tailscale.com/docs/concepts/tailnet) and open the [web console](https://luftaquila.github.io/fsk-coursekeeper/).
-2. Save the rover's tailnet address with `+ Rover` in `Settings`.
-3. Turn on the rover and wait for it to connect.
-4. Save your NGII account email in `Rover NGII login` on the `Rover` badge.
-   * For a new account, sign up at the [NGII GNSS Data Center](https://www.gnssdata.or.kr/main/getMainView.do).
-
-### 2. Course design
-
-1. Enter a name in the course menu at the top left and click `Create`.
+1. Choose or create a course at the top left of the `Design` tab.
 2. At each cone position, choose a side with `L`, `C`, or `R` and click the capture button.
    * It captures the GPS unit's position, or the rover's without a GPS unit.
-   * To add cones manually, select `Add cones` and tap the map.
+   * To add cones manually, select `Add cones` and click the map.
+
+![](.github/assets/course.jpeg)
 
 To export a course, click its download button in the course menu.\
 The ZIP includes an Assetto Corsa track, the course data JSON, and a preview image.
 
-### 3. Rover operation
+> [!IMPORTANT]
+> Courses are saved in browser storage.\
+> If a storage warning appears, export your courses before closing the page.
+
+### Rover operation
 
 1. Turn on the rover and wait for it to connect.
-2. In `Operate`, click `Plan a mission`, pick the cones in order, and click `Check and run`.
-3. Review the preflight check and click `Run`.
+2. Go to the `Operate` tab.
+3. Click `Plan a mission`, pick the cones in order, and click `Check and run`.
+4. Review the preflight check and click `Run`.
 
-> [!IMPORTANT]
-> `Emergency stop` in the header or the E-stop button on the rover stops the rover at any time.\
-> The rover keeps running its mission when the console or the network drops.
+<details>
+<summary>Status light colors</summary>
 
-| MCU Status light | Rover |
+| MCU status light | Rover |
 | --- | --- |
 | Green | Idle |
 | Blue | Driving |
@@ -48,72 +48,86 @@ The ZIP includes an Assetto Corsa track, the course data JSON, and a preview ima
 | Red, blinking | E-stop |
 | Off | No link to the Raspberry Pi |
 
-### 4. Review
+</details>
 
-Missions and logs are read from the rover. Turn it on and open `Review`.
+> [!CAUTION]
+> `Emergency stop` or the E-stop button on the rover stops the rover at any time.
 
-* `Missions`: replay a recorded mission on the map.
-* `Rover logs`: click `Fetch from rover` to load the latest logs.
-
-> [!IMPORTANT]
-> Courses are saved in the browser. Back them up with `Settings` → `Export backup`.\
-> If a storage warning appears, export your courses before closing the page.\
-> To import an exported course, enter a name in the course menu, click the upload button, and select its JSON.
 
 ## Do It Yourself!
 
-### 1. Build the rover
+### 1. Build hardware
 
 <details>
 <summary>Bill of materials</summary>
 
-| Qty | Part |
-| ---: | --- |
-| 1x | Wheeltec R550 AKM Plus Ackermann chassis |
-| 1x | Cytron MDD10A motor driver |
-| 1x | Raspberry Pi 5 (4GB+) |
-| 1x | 8–32 V to 5 V, 25 W DC-DC converter |
-| 1x | u-blox ZED-F9P GNSS receiver with antenna |
-| 1x | Waveshare RP2040-Zero |
-| 1x | Rover PCB (See below) |
-| 1x | 25.6 V (8S) 6.6 Ah LiFePO4 battery with BMS and XT60 connector |
-| 1x | Peristaltic pump with an IRLZ44N MOSFET and a 1N4007 diode |
-| 1x | Normally closed momentary E-stop button |
-| 2x | NeoPixel Stick (8× WS2812, Optional) |
-| 1x | Red/green navigation light module (3-pin, Optional) |
+> The following items are hard to find or significantly more expensive outside [Taobao](https://www.taobao.com/), a Chinese marketplace that requires login.
+>
+> ![](.github/assets/taobao.jpeg)
+
+| Qty | Part | Link |
+| ---: | --- | ---- |
+| 1x | Wheeltec R5 Series Ackermann chassis (GMR encoder) | [Taobao ($195)](https://item.taobao.com/item.htm?id=693484386348&skuId=6163515942074)<br>[AliExpress](https://aliexpress.com/item/1005007628698507.html) |
+| 1x | u-blox ZED-F9P-04B RTK GNSS receiver and antenna | [Taobao ($80)](https://item.taobao.com/item.htm?id=750526999308&skuId=5552563464028)<br>[AliExpress](https://aliexpress.com/item/1005012705079731.html) |
+| 1x | 8–32 V to 5 V 25 W DC-DC converter | [Taobao ($3)](https://item.taobao.com/item.htm?id=743397332505&skuId=5126424588444) |
+| 1x | Cytron MDD10A motor driver | [Cytron ($26)](https://www.cytron.io/p-10amp-5v-30v-dc-motor-driver-2-channels) |
+| 1x | Raspberry Pi 5 (4 GB+) | [DigiKey ($110+)](https://www.digikey.com/en/products/base-product/raspberry-pi/1690/Raspberry-PI-5/725738) |
+| 1x | Waveshare RP2040-Zero | [Waveshare ($4)](https://www.waveshare.com/product/rp2040-zero.htm)<br>[AliExpress](https://aliexpress.com/item/1005010706978212.html) |
+| 1x | 25.6 V (8S) 6.6 Ah LiFePO4 battery (XT60) | [Powercraft ($125)](https://www.devicemall.co.kr/goods/goods_view.php?goodsNo=1365) |
+| 1x | Rover PCB (see below) | JLCPCB ($10) |
+| 1x | Peristaltic pump | [AliExpress ($7)](https://aliexpress.com/item/1005008401167362.html) |
+| 1x | Silicone tube (2.5 mm ID × 4.5 mm OD) | [AliExpress ($5)](https://aliexpress.com/item/1005006310050156.html) |
+| 1x | Silicone tube connector (3.9 mm) | [AliExpress ($1)](https://aliexpress.com/item/1005003830290785.html) |
+| 1x | 10 V 3,300 µF electrolytic capacitor | [AliExpress ($1)](https://aliexpress.com/item/1005005558643765.html) |
+| 1x | 5 V MP1584EN converter module | [AliExpress ($1)](https://aliexpress.com/item/1005007136976280.html) |
+| 1x | SMA male to SMA female RG316 cable (15–20 cm) | [AliExpress ($1)](https://aliexpress.com/item/1005006690951428.html) |
+| 1x | XT60H housing pair | [AliExpress ($3)](https://aliexpress.com/item/1005012077225635.html) |
+| 1x | Emergency stop button | [AliExpress ($2)](https://aliexpress.com/item/1005008709463862.html) |
+| 1x | XH-2.54 connector kit | [AliExpress ($3)](https://aliexpress.com/item/1005011819451450.html) |
+| 1x | IRLZ44N MOSFET (for peristaltic pump) | |
+| 1x | 1N4007 diode (for peristaltic pump) | |
+|  | A lot of M2, M2.5, and M3 bolts and nuts | |
+| 2x | NeoPixel Stick (8× WS2812) | Optional |
 
 </details>
 
-1. Order the PCB from JLCPCB with [`GERBER-pcb.zip`](rover/pcb/jlcpcb/production_files/GERBER-pcb.zip) and solder its parts.
-2. Wire the PCB:
+1. Order the PCB from JLCPCB with [`GERBER-pcb.zip`](rover/pcb/jlcpcb/production_files/GERBER-pcb.zip).
+2. Solder the RP2040-Zero, MP1584EN, XH-2.54 connectors, `R1`-`R5`, `C1`-`C2`, and `Q1`.
+3. Wire the PCB (refer to [pcb.kicad_sch](rover/pcb/pcb.kicad_sch) and [pcb.kicad_pcb](rover/pcb/pcb.kicad_pcb)):
+
+   <details>
+   <summary>PCB connector wiring</summary>
 
    | Connector | Wire to |
    | --- | --- |
-   | `J1` BATT | Battery |
-   | `J2` E-STOP | E-stop button |
-   | `J3` NAV | Navigation lights |
-   | `J4` STEER | Steering servo |
-   | `J5` DUMP | Pump MOSFET |
-   | `J6` TSAL | NeoPixel Sticks |
-   | `J7` ENC(L), `J8` ENC(R) | Left and right encoders |
-   | `J9` DRIVER | MDD10A |
+   | BATT | Battery |
+   | DRIVER | MDD10A |
+   | ENC(L), ENC(R) | Left and right encoders |
+   | STEER | Steering servo |
+   | DUMP | Pump MOSFET |
+   | E-STOP | E-stop button |
+   | TSAL | NeoPixel Sticks (optional) |
+   | NAV | Navigation lights (optional) |
 
-3. Power the MDD10A and the DC-DC converter from the battery.
-4. Connect the RP2040-Zero and the ZED-F9P to the Raspberry Pi over USB.
+   </details>
 
-### 2. Install the rover
+4. Power the MDD10A and the DC-DC converter from the battery.
+5. Connect the RP2040-Zero and the ZED-F9P to the Raspberry Pi over USB.
+6. 3D-print the files in [rover/3d](rover/3d) and assemble everything (sorry for the lack of a detailed assembly guide).
+
+### 2. Install software
 
 1. Write Raspberry Pi OS Lite (64-bit) with Raspberry Pi Imager.
-   * In the OS customisation, set a host name such as `fsk-coursekeeper-rover`, a user, an SSH key, and Wi-Fi.
+   * Set the hostname (e.g., `fsk-coursekeeper-rover-mk1`), user, SSH key, and Wi-Fi.
 2. Enable MagicDNS and HTTPS certificates in the Tailscale admin console.
-3. Run on the rover over SSH:
+3. Run the following command on the rover over SSH:
 
    ```sh
    curl -fsSL https://github.com/luftaquila/fsk-coursekeeper/releases/latest/download/install-rover.sh | sudo bash
    ```
 
    * Open the printed link and log in to your tailnet.
-   * Reboot if the installer asks.
+   * Reboot if the installer asks you to.
 4. Hold `BOOT` and press `RESET` on the RP2040-Zero, then flash the MCU firmware:
 
    ```sh
@@ -121,47 +135,42 @@ Missions and logs are read from the rover. Turn it on and open `Review`.
    sudo flash-mcu fsk-coursekeeper-rover-mcu.uf2
    ```
 
-5. Follow [Prepare](#1-prepare) with the address the installer prints.
-6. Click `Calibrate voltage` under `Battery`, enter the battery voltage measured with a multimeter, and click `Save`.
-7. Take the rover outdoors and click `Open` under `Calibration`.
-8. Click `Start` in `Antenna`, then in `Wheels`.
-   * `Antenna` needs 5 m of space on every side, and `Wheels` needs 12 m ahead.
+5. Open the [web console](https://luftaquila.github.io/fsk-coursekeeper/).
+6. Save the rover's tailnet address with `+ Rover` in `Settings`.
+7. Turn on the rover and wait for it to connect.
+8. Click the `Rover` badge, enter your NGII account email in `Rover NGII login`, and click `Save`.
+   * For a new account, sign up at the [NGII GNSS Data Center](https://www.gnssdata.or.kr/main/getMainView.do).
 
-> [!TIP]
-> Run `Antenna` again after moving the GPS antenna, and `Wheels` after replacing a wheel.
+9. Take the rover outdoors and run the calibrations under `Calibration` (antenna and wheels).
+   * `Antenna` needs 5 m of space on every side, and `Wheels` needs 12 m ahead.
 
 ### 3. Build and install the GPS unit
 
-Required: Raspberry Pi Zero 2 W, u-blox ZED-F9P GNSS receiver with antenna.
+<details>
+<summary>Bill of materials</summary>
+
+| Qty | Part | Link |
+| ---: | --- | ---- |
+| 1x | Raspberry Pi Zero 2 W | [DigiKey ($15)](https://www.digikey.com/en/products/detail/raspberry-pi/SC1176/15298147) |
+| 1x | u-blox ZED-F9P-04B RTK GNSS receiver and antenna | [Taobao ($80)](https://item.taobao.com/item.htm?id=750526999308&skuId=5552563464028)<br>[AliExpress](https://aliexpress.com/item/1005012705079731.html) |
+| 1x | SMA male to SMA female RG316 cable (15–20 cm) | [AliExpress ($1)](https://aliexpress.com/item/1005006690951428.html) |
+| 1x | Selfie stick (73 cm) | [AliExpress ($7)](https://aliexpress.com/item/1005007161173378.html) |
+| 1x | Mini ball head (1/4" screw) | [AliExpress ($1.5)](https://aliexpress.com/item/1005006952622352.html) |
+
+</details>
 
 1. 3D-print [`gps_housing.scad`](rover/3d/gps_housing.scad) and connect the ZED-F9P to the Raspberry Pi over USB.
-2. Write Raspberry Pi OS Lite (64-bit) as for the rover, with a host name such as `fsk-coursekeeper-gps`.
-3. Run on the GPS unit over SSH:
+2. Write Raspberry Pi OS Lite (64-bit) as for the rover, with a hostname such as `fsk-coursekeeper-gps-mk1`.
+3. Run the following command on the GPS unit over SSH:
 
    ```sh
    curl -fsSL https://github.com/luftaquila/fsk-coursekeeper/releases/latest/download/install-gps.sh | sudo bash
    ```
 
    * Open the printed link and log in to your tailnet.
-4. Add the address the installer prints with `+ GPS unit` in `Settings` and click `Save`.
+4. Use `+ GPS unit` in `Settings` to add the address the installer printed, and click `Save`.
 5. Click the `GPS unit` badge, enter your NGII account email in `NGII login`, and click `Save`.
 
-### 4. Update
-
-The web console always runs the latest release. Update every device when a new release is out.
-
-1. Run on each device over SSH:
-
-   ```sh
-   sudo fsk-coursekeeper-update latest
-   ```
-
-2. Flash the MCU firmware on the rover:
-
-   ```sh
-   curl -fsSLO https://github.com/luftaquila/fsk-coursekeeper/releases/latest/download/fsk-coursekeeper-rover-mcu.uf2
-   sudo flash-mcu fsk-coursekeeper-rover-mcu.uf2
-   ```
 
 ## Development
 
@@ -221,7 +230,7 @@ The web console always runs the latest release. Update every device when a new r
 
 </details>
 
-## LICENSE
+## License
 
 For non-commercial use only:
 
