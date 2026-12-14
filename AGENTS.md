@@ -1,7 +1,7 @@
 # AGENTS.md
 
 - 지도에서 코스를 설계하고 RTK GPS 로버가 콘 위치마다 표시하는 코스 배치 시스템. 단독 웹 콘솔과 FSK 서비스가 같은 콘솔 코드와 같은 장치를 사용
-- 위치: 공유 패키지 `course`, 단독 콘솔 `console`, 로버 ROS 노드 `rover/pilot`, 로버 hub `rover/hub`, 로버 MCU 펌웨어 `rover/mcu`, GPS 유닛 `rover/gps`, 장치 설치 스크립트 `rover/host`·`rover/gps/host`·`rover/common`, 로버 보드 `rover/pcb`, 3D 모델 `rover/3d`, 릴리즈 패키징 `scripts`
+- 위치: 공유 패키지 `course`, 단독 콘솔 `standalone`, 로버 ROS 노드 `rover/pilot`, 로버 hub `rover/hub`, 로버 MCU 펌웨어 `rover/mcu`, GPS 유닛 `rover/gps`, 장치 설치 스크립트 `rover/host`·`rover/gps/host`·`rover/common`, 로버 보드 `rover/pcb`, 3D 모델 `rover/3d`, 릴리즈 패키징 `rover/package-devices.sh`
 
 ## AGENTS.md 작성 규칙
 - 간결한 개조식, 명사형 종결, 모호한 표현 금지
@@ -28,7 +28,7 @@
   - REST 표면은 `routes.mjs` 하나. 서버는 Express로 등록, 브라우저 호스트는 `router.mjs`로 프로세스 내 처리
 - 콘솔(`course/console`)은 호스트를 주입받음(`host.mjs`): 코스 전송, 장치 레지스트리, 권한, 기능 플래그, 공개 코스 조회
   - 콘솔은 `course` 내부 모듈과 선언된 패키지만 import(`tests/course/console-boundary.test.mjs`)
-- 단독 콘솔(`console/`)은 코스 서비스를 Worker 안 SQLite WASM(`opfs-sahpool`)으로 실행. 릴리즈 때 GitHub Pages 배포
+- 단독 콘솔(`standalone/`)은 코스 서비스를 Worker 안 SQLite WASM(`opfs-sahpool`)으로 실행. 릴리즈 때 GitHub Pages 배포
   - 브라우저 DB 연결은 하나뿐이라 탭 하나만 사용(Web Locks). OPFS가 없으면 메모리로 동작하고 경고 표시
   - 장치 주소·VWorld 키는 브라우저 설정(localStorage). 저장 시 페이지 새로고침 없이 콘솔(`CourseConsole`)을 다시 마운트해 연결 재구성
   - 공개 기능 없음. 코스 파일 내보내기·가져오기와 DB 백업·복원만
@@ -59,7 +59,7 @@
 - 배포 단위는 릴리즈(`v*` 태그, `release.yml`)
   - 태그·릴리즈는 사용자 지시가 있을 때만 생성
   - 브랜치 push는 테스트·빌드만, 게시 없음. 수동 실행(`rover.yml`)만 hub·pilot 이미지를 `:edge-<sha>`로 게시
-- 설치 스크립트는 `scripts/package-devices.sh`가 REPO·VERSION을 채워 생성. 두 장치 공용 호스트 파일은 `rover/common/files`
+- 설치 스크립트는 `rover/package-devices.sh`가 REPO·VERSION을 채워 생성. 두 장치 공용 호스트 파일은 `rover/common/files`
 - 장치 자동 업데이트 금지
 - 로버 이미지는 설치 시 `/etc/fsk-coursekeeper/{pilot,hub}-image`에 버전 고정
 - 장치·콘솔은 빌드 때 받은 버전(태그, `edge-<sha>`, `dev`)을 보고하고 콘솔이 표시. 호환성 판단은 미션 프로토콜 버전

@@ -1,6 +1,6 @@
 packages:
   - course
-  - console
+  - standalone
   - rover/hub
 allowBuilds:
   better-sqlite3: true

@@ -5,7 +5,7 @@
 #                                                      the agent and the pilot modules it reuses)
 # The installers get REPO and VERSION filled in; the agent gets VERSION as its __version__.
 #
-# Usage: scripts/package-devices.sh <owner/repo> <version> <out-dir>
+# Usage: rover/package-devices.sh <owner/repo> <version> <out-dir>
 set -eu
 
 [ $# -eq 3 ] || { echo "usage: $(basename "$0") <owner/repo> <version> <out-dir>" >&2; exit 2; }

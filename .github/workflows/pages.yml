@@ -36,7 +36,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: console/dist
+          path: standalone/dist
 
   deploy:
     needs: build

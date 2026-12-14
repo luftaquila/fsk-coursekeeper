@@ -185,7 +185,7 @@ The ZIP includes an Assetto Corsa track, the course data JSON, and a preview ima
   corepack pnpm install
   corepack pnpm test
   corepack pnpm --filter fsk-coursekeeper-console dev    # development server
-  corepack pnpm --filter fsk-coursekeeper-console build  # console/dist
+  corepack pnpm --filter fsk-coursekeeper-console build  # standalone/dist
   corepack pnpm test:e2e                                 # requires Chrome and Python 3
   ```
 
